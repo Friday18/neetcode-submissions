@@ -1,6 +1,7 @@
 import array as arr
 from typing import List
 import re
+from collections import defaultdict
 
 def keep_alphnumeric(s: str) -> str:
     return re.sub(r'[^a-zA-Z0-9]', '', s)
@@ -272,3 +273,30 @@ print("\n------- isAnagram -------")
 print(isAnagram("anagram", "nagaram"))
 print(isAnagram("rat", "car"))
 print(isAnagram("", ""))
+
+
+
+print("\n------- groupAnagram -------")
+
+def groupAnagram(strs:list[str]):
+    if len(strs) == 0:
+        return 0
+
+    ans = defaultdict(list)
+    print("ans: ", ans)
+    for s in strs:
+        key ="".join(sorted(s))
+        print("key: ", key, " s: ", s)
+        ans[key].append(s)
+        print("ans: ", ans)
+    print("ans: ", list(ans.values()))
+
+groupAnagram(["eat","tea","tan","ate","nat","bat"])
+groupAnagram([""])
+groupAnagram(["a"])
+groupAnagram(["eat","tea","tan","ate","nat","bat", "batman", "manbat"])
+
+
+
+
+    
