@@ -300,20 +300,7 @@ groupAnagram(["eat","tea","tan","ate","nat","bat", "batman", "manbat"])
 
 
 def topKFrequent(nums:List[int], k:int) -> List[int]:
-    # count = {}
-
-    # ans = defaultdict(list)
-    # for i in nums :
-    #     ans[i].append(i)
-    # print("ans: ", ans)
-    # a = ans.values()
-
-    # listOfList = list(a)
-
-    # count = defaultdict(int)
-    # for i in listOfList:
-    #     count[i[0]] = len(i)
-    # print("count: ", count)
+    
     count = {}
     for n in nums:
         count[n] = count.get(n, 0) + 1
@@ -325,14 +312,7 @@ def topKFrequent(nums:List[int], k:int) -> List[int]:
 
     print("top_k: ", top_k)
     return top_k
-    # if k > len(count):
-    #     return []
-    # else:
-    #     for key,v in count.items():
-    #         print("key: ", key, " v: ", v)
-    #         if v >= k:
-    #             ans.append(key)
-    # print("ans: ", ans)
+    
 print("\n------- topKFrequent -------")
 topKFrequent([1,1,1,2,2,3], 2)
 # topKFrequent([1], 1)
@@ -411,3 +391,57 @@ def twoSum(nums: List[int], target: int) -> List[int]:
         
 print(twoSum([2,7,11,15], 9))
 print(twoSum([2,3,4], 6))
+
+def threeSum2(nums: List[int]) -> List[List[int]]:
+    nums.sort()
+    print("sorted nums: ", nums)
+
+    ans = {}
+    for i in range(len(nums)):
+        print("i: ", i)
+        for j in range(i+1, len(nums)):
+            print("j: ", j)
+            for k in range(j+1, len(nums)):
+               print("k: ", k)
+               if nums[i] + nums[j] +nums[k] ==0:
+                   ans[tuple([nums[i], nums[j], nums[k]])] = True
+
+    print("ans: ", list(ans.keys()))
+    
+    seen = ans.keys()
+    for s in seen:
+        print(s)
+
+
+def threeSum(nums: List[int]) -> List[List[int]]:
+    nums.sort()
+    print("sorted nums: ", nums)
+
+    ans = {}
+    for i in range(len(nums)):
+        p1 = i + 1
+        p2 = len(nums) - 1
+        while p1 < p2:
+            sum = nums[i] + nums[p1] + nums[p2]
+            # if nums[i] != nums[p1]:
+            if sum == 0:
+                ans[(nums[i], nums[p1], nums[p2])] = True
+                p1 += 1
+                p2 -= 1
+            elif sum < 0:
+                p1 += 1
+            elif sum > 0:
+                p2 -= 1
+            # else:
+            #     p1 += 1
+            #     p2 -= 1
+    print("ans: ", list(ans.keys()))      
+    return list(ans.keys())
+
+
+
+print("\n------- threeSum -------")
+threeSum([-1,0,1,2,-1,-4])
+
+
+    
