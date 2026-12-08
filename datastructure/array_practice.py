@@ -1,4 +1,5 @@
 import array as arr
+from itertools import count
 from typing import List
 import re
 from collections import defaultdict
@@ -298,5 +299,66 @@ groupAnagram(["eat","tea","tan","ate","nat","bat", "batman", "manbat"])
 
 
 
+def topKFrequent(nums:List[int], k:int) -> List[int]:
+    # count = {}
 
-    
+    # ans = defaultdict(list)
+    # for i in nums :
+    #     ans[i].append(i)
+    # print("ans: ", ans)
+    # a = ans.values()
+
+    # listOfList = list(a)
+
+    # count = defaultdict(int)
+    # for i in listOfList:
+    #     count[i[0]] = len(i)
+    # print("count: ", count)
+    count = {}
+    for n in nums:
+        count[n] = count.get(n, 0) + 1
+    print("count: ", count)
+    asorted = sorted(count, key=count.get, reverse=True)
+    print("sorted: ", asorted)
+
+    top_k = asorted[:k]
+
+    print("top_k: ", top_k)
+    return top_k
+    # if k > len(count):
+    #     return []
+    # else:
+    #     for key,v in count.items():
+    #         print("key: ", key, " v: ", v)
+    #         if v >= k:
+    #             ans.append(key)
+    # print("ans: ", ans)
+print("\n------- topKFrequent -------")
+topKFrequent([1,1,1,2,2,3], 2)
+# topKFrequent([1], 1)
+
+
+def topKFrequent2(nums:List[int], k:int) -> List[int]:
+    count = {}
+    for n in nums:
+        count[n] = count.get(n,0) + 1
+
+    bucket = [[] for _ in range(len(nums) + 1)]
+    print("bucket: ", bucket)
+
+    for num, freq in count.items():
+        bucket[freq].append(num)
+    print("bucket: ", bucket)
+
+    ans = []
+    for nums_at_freq in reversed(bucket):
+        print("nums_at_freq: ", nums_at_freq)
+        for num in nums_at_freq:
+            print("num: ", num)
+            if len(ans) < k:
+                ans.append(num)
+    print("ans: ", ans)
+
+
+topKFrequent2([1,1,1,2,2,3], 1)
+
