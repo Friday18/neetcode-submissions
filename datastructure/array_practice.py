@@ -362,3 +362,35 @@ def topKFrequent2(nums:List[int], k:int) -> List[int]:
 
 topKFrequent2([1,1,1,2,2,3], 1)
 
+
+def isPalindrome( s: str) -> bool:      
+    s = s.lower()
+    s = "".join(ch for ch in s if ch.isalnum())
+    return s == s[::-1]
+
+
+
+def isPalindrome1( s: str) -> bool:
+    pointer1 = 0
+    pointer2 = len(s) - 1
+
+    while pointer1 < pointer2:
+        if not s[pointer1].isalnum():
+            pointer1 += 1
+            print("pointer1: ", pointer1, "value s1: ", s[pointer1])
+        elif not s[pointer2].isalnum():
+            pointer2 -= 1
+            print(" pointer2: ", pointer2, "value s2: ", s[pointer2])
+       
+        elif s[pointer1].lower() == s[pointer2].lower():
+            pointer1 +=1
+            pointer2 -=1
+            print("pointer1: ", pointer1, " pointer2: ", pointer2)
+        else:
+            return False
+    return True
+
+
+print("\n------- isPalindrome -------")
+print("is palindrome:", isPalindrome1("A man, a plan, a canal: Panama"))
+print("is palindrome:", isPalindrome1("race a car"))
