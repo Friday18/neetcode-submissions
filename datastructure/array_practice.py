@@ -394,3 +394,20 @@ def isPalindrome1( s: str) -> bool:
 print("\n------- isPalindrome -------")
 print("is palindrome:", isPalindrome1("A man, a plan, a canal: Panama"))
 print("is palindrome:", isPalindrome1("race a car"))
+
+def twoSum(nums: List[int], target: int) -> List[int]:
+    p1 = 0
+    p2 = len(nums) - 1
+
+    while p1 < p2:
+        sum  = nums[p1] + nums[p2]
+        print("p1: ", nums[p1], " p2: ", nums[p2], " sum: ", sum)
+        if sum < target:
+            p1 += 1
+        elif sum > target:
+            p2 -= 1
+        else:
+            return [p1+1,p2+1]
+        
+print(twoSum([2,7,11,15], 9))
+print(twoSum([2,3,4], 6))
