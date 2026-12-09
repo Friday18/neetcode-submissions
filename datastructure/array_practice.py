@@ -423,7 +423,7 @@ def threeSum(nums: List[int]) -> List[List[int]]:
         p2 = len(nums) - 1
         while p1 < p2:
             sum = nums[i] + nums[p1] + nums[p2]
-            # if nums[i] != nums[p1]:
+        
             if sum == 0:
                 ans[(nums[i], nums[p1], nums[p2])] = True
                 p1 += 1
@@ -432,9 +432,6 @@ def threeSum(nums: List[int]) -> List[List[int]]:
                 p1 += 1
             elif sum > 0:
                 p2 -= 1
-            # else:
-            #     p1 += 1
-            #     p2 -= 1
     print("ans: ", list(ans.keys()))      
     return list(ans.keys())
 
@@ -444,4 +441,23 @@ print("\n------- threeSum -------")
 threeSum([-1,0,1,2,-1,-4])
 
 
-    
+def maxArea(height: List[int]) -> int:
+    left, right = 0, len(height) - 1
+    print("left: ", left, " right: ", right)
+    best = 0
+    while left < right:
+        area = min(height[left], height[right]) * (right - left)
+        best = max(best, area)
+        if height[left] < height[right]:
+            left += 1
+        else:
+            right -= 1
+    print("left: ", left, " right: ", right, " area: ", area, " best: ", best)
+    return best
+
+        
+
+
+
+print("\n------- maxArea -------")
+maxArea([1,8,6,2,5,4,8,3,7])
