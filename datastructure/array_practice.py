@@ -461,3 +461,38 @@ def maxArea(height: List[int]) -> int:
 
 print("\n------- maxArea -------")
 maxArea([1,8,6,2,5,4,8,3,7])
+
+
+def maxProfit1(prices: list[int]) -> int:
+    max_profit = 0
+    for i in prices:
+        for j in prices[prices.index(i):]:
+            if j - i > max_profit:
+                max_profit = j - i
+                print("i: ", i, " j: ", j, " max_profit: ", max_profit)
+
+    print("max_profit: ", max_profit)
+
+    return max_profit
+
+print("\n------- maxProfit -------")
+
+
+
+
+def maxProfit(prices: list[int]) -> int:
+    max_profit = 0
+    min_price = prices[0]
+
+    for price in prices[1:]:
+        profit = price - min_price
+        max_profit = max(max_profit, profit)
+        if price < min_price:
+            min_price = price
+
+    if max_profit < 0:
+        max_profit = 0
+    return max_profit
+
+print(maxProfit([7,1,5,3,6,4]))
+print(maxProfit([7,6,4,3,1]))
