@@ -490,9 +490,27 @@ def maxProfit(prices: list[int]) -> int:
         if price < min_price:
             min_price = price
 
-    if max_profit < 0:
-        max_profit = 0
     return max_profit
 
 print(maxProfit([7,1,5,3,6,4]))
 print(maxProfit([7,6,4,3,1]))
+
+def lengthOfLongestSubstring( s: str) -> int:
+    charSet = set()
+    left = 0
+    maxLength = 0
+
+    for right in range(len(s)):
+        while s[right] in charSet:
+            charSet.remove(s[left])
+            left +=1
+        charSet.add(s[right])
+        maxLength = max(maxLength, right - left + 1)
+        print("charSet: ", charSet, " left: ", left, " right: ", right, " maxLength: ", maxLength)
+
+    return maxLength
+
+print("\n------- lengthOfLongestSubstring -------")
+print(lengthOfLongestSubstring("abcabcbb"))
+# print(lengthOfLongestSubstring("bbbbb"))
+# print(lengthOfLongestSubstring("pwwkew"))
